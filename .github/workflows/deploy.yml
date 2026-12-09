@@ -1,5 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Деплой на Pages. Два режима работы, выбирается автоматически:
+#  • Pages в режиме «GitHub Actions» → этот workflow собирает артефакт и публикует его
+#  • Pages в режиме «Deploy from a branch» (legacy) → сайт публикуется GitHub'ом
+#    автоматически из ветки main, а задача deploy здесь мягко пропускается
+# Переключить режим: Settings → Pages → Build and deployment → Source.
+
 on:
   push:
     branches: [main]
@@ -42,6 +48,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Detect Pages mode
+        id: pages_mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUILD_TYPE=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "pages build_type: $BUILD_TYPE"
+          echo "build_type=$BUILD_TYPE" >> "$GITHUB_OUTPUT"
+          if [ "$BUILD_TYPE" != "workflow" ]; then
+            echo "::notice::Pages работает в режиме «Deploy from a branch» — сайт уже публикуется из main автоматически, артефакт из build-джобы пропускается."
+          fi
+
       - name: Deploy to GitHub Pages
+        if: steps.pages_mode.outputs.build_type == 'workflow'
         id: deployment
         uses: actions/deploy-pages@v4
