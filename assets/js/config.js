@@ -19,6 +19,6 @@
    ══════════════════════════════════════════════════════════════════ */
 
 window.MSC_CONFIG = {
-  SUPABASE_URL: '',      // например: 'https://abcdefgh.supabase.co'
-  SUPABASE_ANON_KEY: ''  // например: 'sb_publishable_...' или 'eyJhbGciOi...' (anon public)
+  SUPABASE_URL: 'https://nscvegrfkfmsntuypyff.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_1J7uIiYVSVRZAdTj2w7onA_Tfb1KjKj',
 };
