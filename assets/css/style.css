@@ -101,6 +101,9 @@ body {
 .btn--ghost:hover { box-shadow: none; background: var(--ink-faint); transform: none; }
 .btn--github { background: #24292f; color: #f0f0f0; }
 .btn--github:hover { background: #171b21; }
+.btn--google { background: #ffffff; color: #1f1f1f; }
+.btn--google:hover { background: #eceff3; }
+.btn--google + .btn--github, .btn--github + .btn--google { margin-top: 10px; }
 .btn--block { width: 100%; }
 .btn--big { font-size: .95rem; padding: 15px 26px; box-shadow: var(--shadow); }
 .btn--big:hover { box-shadow: 7px 7px 0 var(--ink); }

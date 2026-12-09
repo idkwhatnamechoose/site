@@ -10,7 +10,7 @@
 
 - 🏁 **Гараж** — лента сообщества: посты с картинками, лайки, комментарии, фильтры по категориям («Скриншоты», «Смешные моменты», «Сборка и ремонт», «Истории за рулём», «Мемы»), поиск и сортировка «новые / популярные».
 - 🛠️ **Композитор** — заголовок, категория, история и прикреплённый скриншот (автоматически ужимается до 1280px JPEG в браузере).
-- 🔐 **Авторизация** — email + пароль и вход через GitHub (через Supabase Auth).
+- 🔐 **Авторизация** — email + пароль, вход через GitHub и Google (через Supabase Auth).
 - 📋 **Энциклопедия Сатсумы** — техпаспорт 1974 года и факты «Знал ли ты?».
 - 🦉 **Мудрость дяди Тойво** — генератор фанатских цитат.
 - ❄️ Баннер **My Winter Car** (релиз 29.12.2025).
@@ -41,14 +41,37 @@ python3 -m http.server 8000
    ```
 5. Закоммить и запушь — табличка в шапке сменится с `ДЕМО` на `ONLINE`.
 
-### Вход через GitHub (опционально)
+### Вход через GitHub и Google (опционально)
 
-1. **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App**:
+Сначала настрой **адреса возврата** (частая причина «не возвращается на сайт после входа»):
+
+1. Supabase → **Authentication → URL Configuration**:
+   - **Site URL**: `https://<пользователь>.github.io/site/`
+   - **Redirect URLs**: добавь `https://<пользователь>.github.io/site/` (можно и с `/` и без)
+2. Именно этот адрес передаёт сайт как `redirectTo` после OAuth.
+
+**GitHub:**
+
+1. [GitHub → Settings → Developer settings → OAuth Apps](https://github.com/settings/developers) → **New OAuth App**:
    - Application name: `Satsuma Garage`
-   - Homepage URL: адрес сайта на Pages (например `https://idkwhatnamechoose.github.io/site/`)
+   - Homepage URL: `https://idkwhatnamechoose.github.io/site/`
    - Authorization callback URL: `https://<твой-проект>.supabase.co/auth/v1/callback`
-2. Скопируй **Client ID** и сгенерируй **Client Secret**.
-3. В Supabase: **Authentication → Providers → GitHub** → включи и вставь Client ID / Secret → Save.
+2. Скопируй **Client ID** → **Generate a new client secret**.
+3. Supabase → **Authentication → Sign In / Providers → GitHub** → Enable → вставь Client ID / Secret → Save.
+
+**Google:**
+
+1. [Google Cloud Console](https://console.cloud.google.com) → выбери/создай проект.
+2. **Google Auth Platform** (в старом интерфейсе: *APIs & Services → OAuth consent screen*):
+   - **Branding**: название приложения (напр. `Satsuma Garage`), support email
+   - **Audience**: `External` → после сохранения нажми **Publish app** (для базовых scope openid/email/profile верификация не нужна) — иначе вход будет только у тестовых пользователей
+3. **Clients** (или *APIs & Services → Credentials*) → **Create client → Web application**:
+   - Authorized redirect URIs: `https://<твой-проект>.supabase.co/auth/v1/callback`
+   - (опционально) Authorized JavaScript origins: `https://idkwhatnamechoose.github.io`
+4. Скопируй **Client ID** и **Client Secret**.
+5. Supabase → **Authentication → Sign In / Providers → Google** → Enable → вставь Client ID / Secret → Save.
+
+На странице входа появятся кнопки «Войти через GitHub» и «Войти через Google».
 
 ### Как устроена безопасность
 

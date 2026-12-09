@@ -231,9 +231,9 @@ const supabaseStore = {
     return { id: data.user.id, name: metaName || (email || 'satsuma').split('@')[0] };
   },
   async signOut() { await supa.auth.signOut(); },
-  async signInGitHub() {
+  async signInWithProvider(provider) {
     const { error } = await supa.auth.signInWithOAuth({
-      provider: 'github',
+      provider,
       options: { redirectTo: window.location.origin + window.location.pathname },
     });
     if (error) throw new Error(translateAuthError(error));
@@ -544,6 +544,7 @@ const applyModeToAuthUi = () => {
   // GitHub-кнопка — только в живом режиме
   $('#authDivider').hidden = isDemo();
   $('#githubSigninBtn').hidden = isDemo();
+  $('#googleSigninBtn').hidden = isDemo();
   $('#authNote').textContent = isDemo()
     ? 'Демо: аккаунт живёт в этом браузере. Настоящую регистрацию включает Supabase — см. README на GitHub.'
     : 'Аккаунт хранится в вашем Supabase-проекте. Пароль никогда не знает даже браузер.';
@@ -621,9 +622,12 @@ authForm.addEventListener('submit', async (event) => {
   }
 });
 
-$('#githubSigninBtn').addEventListener('click', async () => {
-  try { await supabaseStore.signInGitHub(); }
-  catch (err) { authError.textContent = err.message; authError.hidden = false; }
+[['#githubSigninBtn', 'github'], ['#googleSigninBtn', 'google']].forEach(([selector, provider]) => {
+  $(selector).addEventListener('click', async () => {
+    authError.hidden = true;
+    try { await supabaseStore.signInWithProvider(provider); }
+    catch (err) { authError.textContent = err.message; authError.hidden = false; }
+  });
 });
 
 $('#logoutBtn').addEventListener('click', async () => {
