@@ -7,13 +7,18 @@
    Чтобы включить НАСТОЯЩИЕ аккаунты и ОБЩУЮ ленту для всех:
    1. Создай проект на https://supabase.com (бесплатно, без карты)
    2. В SQL Editor выполни содержимое supabase/schema.sql
-   3. Settings → API → скопируй Project URL и anon public key и вставь ниже
-   4. Закоммить и запушь — GitHub Actions сам выложит сайт на Pages
+   3. Открой свою страницу проекта → зелёная кнопка Connect вверху
+      (или Project Settings → Data API) → скопируй Project URL и
+      Publishable key (в старых проектах — anon public key), вставь ниже
+   4. Закоммить и запушь — сайт на Pages подхватит ключи сам
+
+   Важно: нужен именно ПУБЛИЧНЫЙ ключ (Publishable / anon public).
+   Secret key никому и никогда не показывай — он для серверов.
 
    Подробности — в README.md (раздел «Подключение Supabase»).
    ══════════════════════════════════════════════════════════════════ */
 
 window.MSC_CONFIG = {
   SUPABASE_URL: '',      // например: 'https://abcdefgh.supabase.co'
-  SUPABASE_ANON_KEY: ''  // например: 'eyJhbGciOi...' (anon public key)
+  SUPABASE_ANON_KEY: ''  // например: 'sb_publishable_...' или 'eyJhbGciOi...' (anon public)
 };
