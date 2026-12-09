@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сатсума Гараж — русскоязычное комьюнити My Summer Car</title>
+<meta name="description" content="Fan-сайт по My Summer Car и My Winter Car: скриншоты Сатсумы, смешные моменты из Перярви, истории сборки с нуля и бесконечная любовь к ржавому Datsun 100A 1974 года.">
+<meta name="theme-color" content="#211d17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b5442c'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23f7f0dd' stroke-width='2.4' stroke-dasharray='4 4'/%3E%3Ctext x='32' y='31' font-family='Arial Black,sans-serif' font-size='17' font-weight='900' fill='%23f7f0dd' text-anchor='middle'%3ESAT%3C/text%3E%3Ctext x='32' y='46' font-family='Arial Black,sans-serif' font-size='9' font-weight='900' letter-spacing='2' fill='%23d9a441' text-anchor='middle'%3E1974%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Сатсума Гараж — комьюнити My Summer Car">
+<meta property="og:description" content="Скриншоты Сатсумы, смешные моменты, истории сборки и дрифт по финским грунтам. Вступай в гараж.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans:wght@400;700&family=PT+Mono&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- плёночное зерно поверх всего -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- бегущая строка новостей -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="tickerTrack">
+    <span>My Winter Car вышел в раннем доступе 29.12.2025</span><span class="ticker__dot">•</span>
+    <span>Перекручиваешь на 5700+ об/мин — прощай, поршни</span><span class="ticker__dot">•</span>
+    <span>Fleetari платит 1200 mk за GT-кузов. Холодная голова, друзья</span><span class="ticker__dot">•</span>
+    <span>VBX-403 помнит всё</span><span class="ticker__dot">•</span>
+    <span>Лето кончилось — зима пришла. My Winter Car ждёт</span><span class="ticker__dot">•</span>
+  </div>
+</div>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="logo" href="#home" aria-label="Сатсума Гараж — наверх">
+      <svg class="logo__badge" viewBox="0 0 64 64" role="img" aria-label="Эмблема Сатсума Гараж">
+        <circle cx="32" cy="32" r="30" fill="#b5442c"/>
+        <circle cx="32" cy="32" r="22.5" fill="none" stroke="#f7f0dd" stroke-width="2.3" stroke-dasharray="4 4"/>
+        <text x="32" y="30.5" text-anchor="middle" font-family="'Russo One',sans-serif" font-size="15.5" fill="#f7f0dd">SATSUMA</text>
+        <text x="32" y="44.5" text-anchor="middle" font-family="'PT Mono',monospace" font-size="8" letter-spacing="1.5" fill="#d9a441">AMP · 1974</text>
+      </svg>
+      <span class="logo__text">Сатсума<em>Гараж</em></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Разделы сайта">
+      <a href="#feed">Гараж</a>
+      <a href="#codex">Энциклопедия</a>
+      <a href="#quotes">Мудрость Тойво</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav__auth">
+      <span class="mode-pill" id="modePill" title="Режим работы сайта">ДЕМО</span>
+      <button class="btn btn--small btn--rust" id="authOpenBtn" type="button">Войти</button>
+      <button class="btn btn--small btn--ghost nav__logout" id="logoutBtn" type="button" hidden>Выйти</button>
+    </div>
+
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile" hidden>
+    <a href="#feed">Гараж</a>
+    <a href="#codex">Энциклопедия</a>
+    <a href="#quotes">Мудрость Тойво</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main>
+<!-- ═══════════ ГЛАВНАЯ ═══════════ -->
+<section class="hero" id="home">
+  <span class="hero__watermark" aria-hidden="true">PERÄJÄRVI</span>
+  <div class="hero__inner container">
+    <div class="hero__text">
+      <p class="kicker kicker--green">Перярви · 1995 · лето, которое не кончается</p>
+      <h1 class="hero__title">
+        <span>САТСУМА</span>
+        <span class="outline">ГАРАЖ</span>
+      </h1>
+      <p class="hero__sub">Русскоязычное комьюнити по <strong>My Summer Car</strong> и <strong>My Winter Car</strong>: скриншоты Сатсумы, смешные моменты из Перярви, истории сборки с нуля и коллективное выживание рядом с дядей Тойво.</p>
+      <div class="hero__cta">
+        <a class="btn btn--big btn--rust" href="#feed">В гараж — к ленте
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6L13 5z"/></svg>
+        </a>
+        <a class="btn btn--big btn--paper" href="#codex">Паспорт Сатсумы</a>
+      </div>
+      <ul class="hero__chips" aria-label="Теги">
+        <li>Satsuma AMP</li>
+        <li>Peräjärvi</li>
+        <li>вымышленный Datsun 100A</li>
+        <li>ржавая классика</li>
+      </ul>
+    </div>
+
+    <figure class="hero__photo">
+      <div class="tape tape--tl" aria-hidden="true"></div>
+      <div class="tape tape--br" aria-hidden="true"></div>
+      <img src="assets/img/hero.jpg" alt="Потёртая бежевая Сатсума AMP у грунтовой дороги в финском поле летним вечером" width="2000" height="1333" fetchpriority="high">
+      <figcaption class="hand">VBX-403, Peräjärvi. Лучшая машина в округе, вопрос окончен.</figcaption>
+    </figure>
+  </div>
+  <div class="flag" aria-hidden="true"></div>
+</section>
+
+<!-- ═══════════ ЖИВЫЕ СЧЁТЧИКИ ═══════════ -->
+<section class="stats" aria-label="Статистика гаража">
+  <div class="container stats__grid">
+    <div class="stat"><span class="stat__num" id="statPosts">0</span><span class="stat__label">постов в гараже</span></div>
+    <div class="stat"><span class="stat__num" id="statLikes">0</span><span class="stat__label">лайков выдано</span></div>
+    <div class="stat"><span class="stat__num" id="statComments">0</span><span class="stat__label">комментариев</span></div>
+    <div class="stat"><span class="stat__num">0<small>mk</small></span><span class="stat__label">штраф за дрифт по грунту</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ ГАРАЖ · ЛЕНТА ═══════════ -->
+<section class="garage" id="feed">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Лента сообщества</p>
+      <h2 class="section-title">Гараж</h2>
+      <p class="section-desc">Скриншоты, истории и смешные случаи из жизни Сатсумы. Войди — и добавь свой: лучший кадр недели падает в закреплено в нашем Telegram-канале*. <span class="fineprint">*гаражный фольклор, канала может и не быть</span></p>
+    </div>
+
+    <div class="garage__layout">
+
+      <!-- Боковая колонка -->
+      <aside class="sidebar">
+
+        <!-- Композитор -->
+        <form class="composer card" id="composer" autocomplete="off">
+          <h3 class="composer__title">Добавить в гараж</h3>
+          <div class="composer__locked" id="composerLocked">
+            <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>
+            <p>Только свои. Войди — и вешай свой шедевр с Сатсумой на доску.</p>
+            <button type="button" class="btn btn--rust" id="composerLoginBtn">Войти и начать</button>
+          </div>
+          <div class="composer__fields" id="composerFields" hidden>
+            <label class="field">
+              <span class="field__label">Заголовок <output id="titleCount">0/140</output></span>
+              <input class="input" id="postTitle" type="text" maxlength="140" required placeholder="Например: «Сатсума сама завелась. Один раз.»">
+            </label>
+            <label class="field">
+              <span class="field__label">Категория</span>
+              <select class="input" id="postCategory" required>
+                <option value="screenshots">Скриншоты</option>
+                <option value="funny">Смешные моменты</option>
+                <option value="build">Сборка и ремонт</option>
+                <option value="stories">Истории за рулём</option>
+                <option value="memes">Мемы и оффтоп</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">История <output id="bodyCount">0/1000</output></span>
+              <textarea class="input textarea" id="postBody" maxlength="1000" rows="3" placeholder="Что случилось на грунтовке у озера…"></textarea>
+            </label>
+            <div class="field">
+              <span class="field__label">Скриншот (по желанию)</span>
+              <label class="dropzone" id="dropzone" for="postImage" tabindex="0">
+                <input type="file" id="postImage" accept="image/*" hidden>
+                <span class="dropzone__hint" id="dropzoneHint">
+                  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M11 16V7.8l-2.6 2.6L7 9l5-5 5 5-1.4 1.4L13 7.8V16h-2zM5 20h14v-2H5v2z"/></svg>
+                  Прикрепить кадр<br><small>JPG / PNG, до 8 МБ — ужмём сами</small>
+                </span>
+                <span class="dropzone__preview" id="imagePreview" hidden>
+                  <img alt="Превью скриншота" id="imagePreviewImg">
+                  <button type="button" class="dropzone__remove" id="imageRemove" aria-label="Убрать фото">×</button>
+                </span>
+              </label>
+            </div>
+            <button class="btn btn--rust btn--block" id="postSubmit" type="submit">Выложить в гараж</button>
+          </div>
+        </form>
+
+        <!-- Доска объявлений -->
+        <div class="board card">
+          <h3 class="board__title">Доска объявлений</h3>
+          <ul class="board__list">
+            <li class="note note--1">Отдам почти даром GT-крышку клапанов. Почти даром = бутылка Lapinjärvi, 1998.</li>
+            <li class="note note--2">Ищу того, кто видел мою Сатсуму на тягаче. Виновный будет найден и подшит.</li>
+            <li class="note note--3">Сдаю гараж у Кессели. Коммуналка включена, крыша течёт характерно.</li>
+            <li class="note note--4">Меняю две канистры бензина на одну историю про эвакуатор.</li>
+          </ul>
+          <p class="fineprint">Объявления вымышленные, чувства — настоящие.</p>
+        </div>
+
+        <!-- Правила кратко -->
+        <div class="mini-rules card">
+          <h3>Три закона гаража</h3>
+          <ol>
+            <li>Не обижай своих — все мы здесь ради одной ржавой купе.</li>
+            <li>Скриншот или не было.</li>
+            <li>Движок выше 5700 об/мин не крутим принципиально.</li>
+          </ol>
+        </div>
+      </aside>
+
+      <!-- Лента -->
+      <div class="feed">
+        <div class="feed__toolbar">
+          <div class="chips" id="categoryChips" role="tablist" aria-label="Фильтр по категориям"></div>
+          <div class="feed__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+              <input type="search" id="feedSearch" placeholder="Найти в гараже…" aria-label="Поиск по ленте">
+            </label>
+            <select class="input select--sort" id="feedSort" aria-label="Сортировка">
+              <option value="new">Сначала новые</option>
+              <option value="top">Сначала популярные</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="posts" id="postsGrid" aria-live="polite"></div>
+
+        <div class="feed__empty" id="feedEmpty" hidden>
+          <img src="assets/img/garage.jpg" alt="Пустой гараж с проектом Сатсумы на подставках">
+          <h3>Тут пока тихо, как на грунтовке в 6 утра</h3>
+          <p>Ничего не нашлось по фильтру. Попробуй другой запрос — или стань первым, кто добавит кадр.</p>
+        </div>
+
+        <div class="feed__loading" id="feedLoading"><span class="spinner" aria-hidden="true"></span>Заводим ленту…</div>
+      </div>
+    </div>
+  </div>
+  <div class="flag" aria-hidden="true"></div>
+</section>
+
+<!-- ═══════════ ТЕХПАСПОРТ / ЭНЦИКЛОПЕДИЯ ═══════════ -->
+<section class="codex" id="codex">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker kicker--green">Энциклопедия Сатсумы</p>
+      <h2 class="section-title">Техпаспорт 1974</h2>
+      <p class="section-desc">Официальный-ish документ на VBX-403. Заполнен мелом, проверен временем и одним самозваным инспектором.</p>
+    </div>
+
+    <div class="codex__grid">
+      <!-- Техпаспорт -->
+      <article class="passport">
+        <div class="passport__stamp">Инспекция<br>пройдена</div>
+        <h3 class="passport__title">Сатсума AMP</h3>
+        <p class="passport__sub">Satsuma Motors · вымышленное подразделение вымышленной корпорации</p>
+        <dl class="passport__specs">
+          <div><dt>Базовая модель</dt><dd>Datsun 100A / Nissan Cherry E10</dd></div>
+          <div><dt>Год выпуска</dt><dd>1974 (21 год в лето 1995-го)</dd></div>
+          <div><dt>Тип кузова</dt><dd>Купе, 2 двери, безумно очаровательно</dd></div>
+          <div><dt>Двигатель</dt><dd>1.0 OHV, рядная «четвёрка», 988 см³</dd></div>
+          <div><dt>Мощность</dt><dd>~45 л.с. (GT с двойным карбюратором — до ~70)</dd></div>
+          <div><dt>Коробка</dt><dd>4-ст. механика, все синхронизированы (почти)</dd></div>
+          <div><dt>Привод</dt><dd>Передний, как у всех честных людей</dd></div>
+          <div><dt>Масса</dt><dd>≈ 670 кг — половина это ржавчина, половина — характер</dd></div>
+          <div><dt>Главная пара</dt><dd>3.700 — скорость под 200+ км/ч, если рискнешь</dd></div>
+          <div><dt>Расход</dt><dd>≈ 28 л / 100 км (Сатсума — не об экономии)</dd></div>
+          <div><dt>Госномер</dt><dd class="plate">VBX-403</dd></div>
+          <div><dt>Альтер эго</dt><dd>Satsuma GT: спойлеры, красный/зелёный, мечта подростка</dd></div>
+        </dl>
+        <p class="passport__note hand">Осторожно: свыше 5700 об/мин переключаться нельзя. Поршни разлетятся — и собирай их с кустов за селом.</p>
+      </article>
+
+      <!-- Факты -->
+      <div class="facts">
+        <h3 class="facts__title">Знал ли ты?</h3>
+        <div class="facts__grid" id="factsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ МУДРОСТЬ ТОЙВО ═══════════ -->
+<section class="quotes" id="quotes">
+  <div class="container quotes__inner">
+    <p class="kicker">Цитатник</p>
+    <h2 class="section-title section-title--light">Мудрость дяди Тойво</h2>
+    <figure class="quotecard" id="quoteCard" aria-live="polite">
+      <svg class="quotecard__mark" viewBox="0 0 48 36" width="56" height="42" aria-hidden="true"><path fill="#d9a441" d="M0 36V22.8C0 9.6 6.8 1.6 19.2 0l2.4 5.6C14.4 7.4 10.8 12.4 10 19.2h9.6V36H0zm26.4 0V22.8C26.4 9.6 33.2 1.6 45.6 0l2.4 5.6C40.8 7.4 37.2 12.4 36.4 19.2H46V36H26.4z" opacity="0.9"/></svg>
+      <blockquote class="quotecard__text" id="quoteText">Машина есть — уже хорошо. Документы, конечно, тоже желательны.</blockquote>
+      <figcaption class="quotecard__by">— дядя Тойво, <span id="quoteContext">за кухонным столом</span></figcaption>
+    </figure>
+    <div class="quotes__controls">
+      <button class="btn btn--big btn--mustard" id="quoteNext" type="button">Ещё мудрости</button>
+      <span class="quotes__counter" id="quoteCounter">Мудростей за визит: 1</span>
+    </div>
+    <p class="fineprint fineprint--light">Все «цитаты» — фанатские пародии в духе игры, а не реплики из My Summer Car. Настоящий Тойво сказал бы всё то же самое, только с кашлем.</p>
+  </div>
+</section>
+
+<!-- ═══════════ MY WINTER CAR ═══════════ -->
+<section class="winter" id="winter">
+  <img class="winter__bg" src="assets/img/demo-snow.jpg" alt="Сатсума под снегом у замёрзшего озера" aria-hidden="true">
+  <div class="winter__scrim" aria-hidden="true"></div>
+  <div class="container winter__content">
+    <p class="kicker kicker--light">Снег, 2009 год, первый снег</p>
+    <h2 class="winter__title">My Winter Car<br><span>вышел 29 декабря 2025</span></h2>
+    <p class="winter__text">События перенесены на зиму 1998/99: та же гаражная школа выживания, ~200 уникальных деталей и перманентная смерть. Если летом ты хоть раз опрокинул Сатсуму на повороте у озера — зима будет ещё «легче».</p>
+    <a class="btn btn--big btn--paper" href="https://store.steampowered.com/app/4164420/My_Winter_Car/" target="_blank" rel="noopener noreferrer">Открыть на Steam
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ ПРАВИЛА И FAQ ═══════════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Кто тут главный</p>
+      <h2 class="section-title">Правила и FAQ</h2>
+    </div>
+
+    <div class="faq__grid">
+      <div class="rules card">
+        <h3 class="rules__title">Правила гаража</h3>
+        <ol class="rules__list">
+          <li><strong>Будь человеком.</strong> У нас тут все любят одну и ту же ржавую купе — это уже многое говорит о характере.</li>
+          <li><strong>Скриншот обязателен</strong>, если история звучит слишком красиво, чтобы быть правдой. Она всё равно неправда, но с доказательствами.</li>
+          <li><strong>Чужие кадры — с подписью автора.</strong> Уважаем чужой труд и чужие поршни.</li>
+          <li><strong>Никакого доксинга и слива.</strong> Перярви — маленькая деревня, у нас все всё друг о друге знают. Пожалуйста, чисто по-соседски.</li>
+          <li><strong>NSFW — нет.</strong> Дядя Тойво и так видел слишком много.</li>
+          <li><strong>Спойлеры MWC — в категорию «Мемы».</strong> Кому надо, тот уже купил.</li>
+        </ol>
+      </div>
+
+      <div class="faq__list" id="faqList"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <svg class="logo__badge logo__badge--sm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b5442c"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#f7f0dd" stroke-width="2.3" stroke-dasharray="4 4"/><text x="32" y="38" text-anchor="middle" font-family="'Russo One',sans-serif" font-size="20" fill="#f7f0dd">S</text></svg>
+      <div>
+        <p class="footer__name">Сатсума Гараж</p>
+        <p class="footer__fine">Фанатский, некоммерческий, бензиновый. My Summer Car и My Winter Car — собственность Amistech Games. Satsuma Motors, Перярви, дядя Тойво и VBX-403 вымышлены.</p>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Полезные ссылки">
+      <a href="https://store.steampowered.com/app/819000/My_Summer_Car/" target="_blank" rel="noopener noreferrer">My Summer Car на Steam</a>
+      <a href="https://store.steampowered.com/app/4164420/My_Winter_Car/" target="_blank" rel="noopener noreferrer">My Winter Car на Steam</a>
+      <a href="https://github.com/idkwhatnamechoose/site" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a>
+      <a href="https://github.com/idkwhatnamechoose/site/issues" target="_blank" rel="noopener noreferrer">Сообщить о баге</a>
+    </nav>
+    <p class="footer__copy">Сделано с любовью, машинным маслом и стратегиями «сначала собери, потом крась».</p>
+  </div>
+</footer>
+
+<!-- ═══════════ МОДАЛКА АВТОРИЗАЦИИ ═══════════ -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close-auth></div>
+  <div class="modal__panel card" role="document">
+    <button class="modal__close" type="button" data-close-auth aria-label="Закрыть">×</button>
+    <div class="modal__badge" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#b5442c"/><text x="32" y="38.5" text-anchor="middle" font-family="'Russo One',sans-serif" font-size="18" fill="#f7f0dd">S</text></svg>
+    </div>
+    <h2 class="modal__title" id="authTitle">Добро пожаловать в гараж</h2>
+
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tabs__btn is-active" id="tabSignin" role="tab" aria-selected="true" type="button">Вход</button>
+      <button class="auth-tabs__btn" id="tabRegister" role="tab" aria-selected="false" type="button">Регистрация</button>
+    </div>
+
+    <form class="auth-form" id="authForm" autocomplete="on" novalidate>
+      <label class="field" id="fieldUsernameReg" hidden>
+        <span class="field__label">Имя в гараже</span>
+        <input class="input" id="authUsername" type="text" name="username" minlength="3" maxlength="24" pattern="[A-Za-zА-Яа-яЁё0-9_\-]{3,24}" placeholder="SatsumaRacer88" autocomplete="username">
+      </label>
+      <label class="field" id="fieldEmail">
+        <span class="field__label">Email</span>
+        <input class="input" id="authEmail" type="email" name="email" placeholder="toi-vo@perjarvi.fi" autocomplete="email" required>
+      </label>
+      <label class="field" id="fieldDemoLogin" hidden>
+        <span class="field__label">Имя в гараже</span>
+        <input class="input" id="authDemoName" type="text" minlength="3" maxlength="24" placeholder="SatsumaRacer88" autocomplete="username">
+      </label>
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input class="input" id="authPassword" type="password" name="password" minlength="6" placeholder="Минимум 6 символов" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn--rust btn--block" id="authSubmit" type="submit">Войти</button>
+      <p class="auth-form__error" id="authError" role="alert" hidden></p>
+    </form>
+
+    <div class="auth-divider" id="authDivider"><span>или</span></div>
+    <button class="btn btn--github btn--block" id="githubSigninBtn" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 1.5A10.5 10.5 0 0 0 1.5 12c0 4.63 3 8.56 7.16 9.94.52.1.71-.23.71-.5v-1.78c-2.92.63-3.54-1.25-3.54-1.25-.48-1.22-1.17-1.54-1.17-1.54-.96-.65.07-.64.07-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.62 2.47 1.15 3.08.88.1-.69.37-1.15.67-1.42-2.33-.26-4.78-1.17-4.78-5.17 0-1.15.4-2.08 1.08-2.82-.11-.26-.47-1.32.1-2.76 0 0 .88-.28 2.88 1.08a9.96 9.96 0 0 1 5.28 0c2-1.36 2.88-1.08 2.88-1.08.57 1.44.21 2.5.1 2.76.67.73 1.08 1.67 1.08 2.82 0 4.01-2.46 4.9-4.79 5.16.38.32.72.96.72 1.94v2.87c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.5z"/></svg>
+      Войти через GitHub
+    </button>
+    <p class="auth-note" id="authNote">Аккаунт хранится в вашем Supabase-проекте.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
